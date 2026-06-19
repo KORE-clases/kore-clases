@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!--
+    META TAGS: Le dicen al navegador y a Google cómo interpretar tu página.
+    - charset: soporta español (acentos, ñ, etc.)
+    - viewport: hace que se vea bien en celular (muy importante para alumnos de prepa)
+    - description: el texto que aparece en Google bajo tu link — debe contener palabras clave
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kore Clases — Asesorías de matemáticas online para preparatoria. Método visual, práctico y sin rodeos. Agenda tu primera clase gratis." />
+  <title>Kore Clases | Matemáticas para todos los niveles</title>
+
+  <!--
+    GOOGLE FONTS: Importamos 2 tipografías.
+    - Inter: moderna, muy legible en pantalla — para textos del cuerpo.
+    - Syne: geométrica y distintiva — para títulos. Combina con el logo ∅.
+    Siempre cargamos fuentes ANTES del CSS para evitar el "flash" de texto sin estilo.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!--
+    CSS EXTERNO: Toda la apariencia visual vive en style.css (archivo separado).
+    Separar HTML y CSS es una buena práctica — el HTML es el esqueleto,
+    el CSS es la ropa. Más fácil de mantener y de entender.
+  -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+    NAV — Barra de navegación fija
+    "sticky top-0" significa que se queda pegada arriba al hacer scroll.
+    El botón CTA (Call To Action) siempre visible es la táctica de cacie.com.mx
+    que quisiste replicar.
+  ============================================================ -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+
+      <!-- LOGO: El símbolo ∅ + nombre. Usamos span para poder colorear
+           el símbolo de forma diferente al texto si queremos. -->
+      <a href="#" class="nav-logo">
+        <span class="logo-symbol">∅</span>
+        <span class="logo-text">Kore</span>
+      </a>
+
+      <!-- LINKS DE NAVEGACIÓN: Apuntan a las secciones de la misma página.
+           El "#" antes del nombre es un "anchor link" — baja directo a esa sección. -->
+      <ul class="nav-links">
+        <li><a href="#why">¿Por qué Kore?</a></li>
+        <li><a href="#packages">Paquetes</a></li>
+        <li><a href="#topics">Temas</a></li>
+        <li><a href="#booking">Agenda</a></li>
+      </ul>
+
+      <!-- CTA BOTÓN: El elemento más importante del nav. Siempre visible. -->
+      <a href="#booking" class="btn btn-primary">Agenda tu clase →</a>
+
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+    HERO — La primera pantalla que ve el alumno.
+    Es la sección más importante de toda la página.
+    Estructura psicológica: Problema → Solución → Prueba social → Acción.
+  ============================================================ -->
+  <section id="hero" class="hero">
+    <div class="container hero-inner">
+
+      <!-- BADGE SOCIAL: Pequeño indicador de credibilidad antes del título.
+           Hace que el alumno sienta que otros ya confían en ti. -->
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Matemático egresado · Online en todo México · Presencial en Puebla
+      </div>
+
+      <!-- TÍTULO PRINCIPAL (H1): Solo debe haber UN h1 por página (SEO).
+           Usamos la propuesta de valor que construimos juntos. -->
+      <h1 class="hero-title">
+        ¿Le tienes miedo<br />
+        a las <span class="text-accent">matemáticas</span>?<br />
+        Yo también le tuve.
+      </h1>
+
+      <!-- SUBTÍTULO: Explica cómo resuelves el problema en 1-2 líneas. -->
+      <p class="hero-subtitle">
+        Soy matemático recién egresado y enseño con método visual,
+        práctico y sin rodeos — para cualquiera que sienta que las matemáticas
+"no son para él" — sin importar el nivel.
+      </p>
+
+      <!-- BOTONES CTA: Siempre 2 opciones.
+           El primero es la acción principal (comprar/agendar).
+           El segundo es para quien aún no está listo (explorar). -->
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary btn-lg">
+          Agenda tu clase gratis
+        </a>
+        <a href="#packages" class="btn btn-ghost btn-lg">
+          Ver paquetes y precios
+        </a>
+      </div>
+
+      <!-- SOCIAL PROOF: Pequeño texto debajo de los botones.
+           Sin esto, el alumno piensa "¿y este quién es?".
+           Puedes actualizar los números conforme crezca tu negocio. -->
+      <p class="hero-social-proof">
+        🎓 Egresado de la Licenciatura en Matemáticas · 
+        ⭐ Método visual comprobado · 
+        📍 Clases online para toda México
+      </p>
+
+    </div>
+
+    <!-- DECORACIÓN DE FONDO: El símbolo ∅ gigante como elemento visual.
+         Es decorativo (aria-hidden="true"), no afecta a lectores de pantalla. -->
+    <div class="hero-bg-symbol" aria-hidden="true">∅</div>
+
+  </section>
+
+  <!-- ============================================================
+    AQUÍ VAN LAS SIGUIENTES SECCIONES (las iremos construyendo paso a paso):
+    - #why       (¿Por qué Kore?)
+    - #packages  (Paquetes y precios)
+    - #topics    (Temas que cubro)
+    - #booking   (Calendario Cal.com)
+    - #testimonials (Testimonios)
+    - #faq       (Preguntas frecuentes)
+    - footer
+  ============================================================ -->
+
+    <!-- ============================================================
+    SECCIÓN #WHY — ¿Por qué Kore?
+    Objetivo: responder la duda silenciosa del visitante.
+    Usamos 3 tarjetas porque el cerebro procesa bien grupos de 3
+    (principio de "la regla de tres" en diseño y retórica).
+  ============================================================ -->
+  <section id="why" class="why">
+    <div class="container">
+
+      <!-- ENCABEZADO DE SECCIÓN: Patrón que repetiremos en todas las secciones.
+           El <p class="section-tag"> es el pequeño texto de color arriba del título.
+           Sirve para contextualizar la sección antes de leer el título. -->
+      <div class="section-header">
+        <p class="section-tag">¿Por qué Kore?</p>
+        <h2 class="section-title">
+          No es solo otra clase de mates.<br />
+          Es la que <span class="text-accent">por fin</span> te va a funcionar.
+        </h2>
+        <p class="section-subtitle">
+          Tres razones por las que mis alumnos entienden lo que
+          nunca habían logrado entender.
+        </p>
+      </div>
+
+      <!-- GRID DE TARJETAS: CSS Grid distribuye las 3 tarjetas automáticamente.
+           En desktop: 3 columnas. En móvil: 1 columna (definido en el CSS). -->
+      <div class="why-grid">
+
+        <!-- TARJETA 1: Diferenciador de cercanía generacional -->
+        <!-- La clase "why-card--featured" en la 2da tarjeta la destacará visualmente -->
+        <div class="why-card">
+          <!-- El ícono es solo un emoji dentro de un div estilizado.
+               Más adelante puedes reemplazarlo por SVGs si quieres. -->
+          <div class="why-icon">🧠</div>
+          <h3 class="why-card-title">Sé exactamente dónde te trabas</h3>
+          <p class="why-card-text">
+            Egresé de la carrera de Matemáticas hace poco. No olvidé cómo
+            se siente no entender un tema. Conozco cada punto donde la
+            mayoría se bloquea — porque yo estuve ahí.
+          </p>
+          <!-- TAG de beneficio: refuerza el punto con una frase corta y memorable -->
+          <span class="why-tag">Cercanía real, no solo paciencia</span>
+        </div>
+
+        <!-- TARJETA 2: Diferenciador del método — la más importante, va al centro -->
+        <div class="why-card why-card--featured">
+          <div class="why-icon">👁️</div>
+          <h3 class="why-card-title">Método visual, no memorístico</h3>
+          <p class="why-card-text">
+            Olvídate de copiar fórmulas sin sentido. Uso diagramas,
+            colores y ejemplos de la vida real para que entiendas
+            el concepto — y lo recuerdes para siempre.
+          </p>
+          <span class="why-tag">Entender > memorizar</span>
+        </div>
+
+        <!-- TARJETA 3: Diferenciador de eficiencia -->
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h3 class="why-card-title">Sin rodeos ni relleno</h3>
+          <p class="why-card-text">
+            Cada minuto de clase tiene un propósito. Vamos directo
+            al tema que necesitas, sin perder tiempo en lo que
+            ya dominas. Tu tiempo (y el de tus papás) vale.
+          </p>
+          <span class="why-tag">Clases 100% enfocadas</span>
+        </div>
+
+      </div><!-- /why-grid -->
+
+    </div><!-- /container -->
+  </section><!-- /#why -->
+
+    <!-- ============================================================
+    SECCIÓN #PACKAGES — Paquetes y Precios
+    Objetivo: convertir interés en una decisión de compra.
+    Usamos el mismo patrón .section-header que ya definimos en #why
+    (consistencia visual = se siente una marca profesional, no un collage).
+  ============================================================ -->
+  <section id="packages" class="packages">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-tag">Paquetes y precios</p>
+        <h2 class="section-title">
+          Elige tu ritmo. <span class="text-accent">Avanza con compromiso.</span>
+        </h2>
+        <p class="section-subtitle">
+          Mientras más clases reservas, más bajo es el precio por clase.
+          Así premiamos a quien se compromete con su propio avance.
+        </p>
+      </div>
+
+      <!-- GRID DE PRECIOS: 4 tarjetas. La 3ra (índice 3) es la destacada.
+           Usamos la misma técnica de Grid que en #why, pero ahora con 4 columnas. -->
+      <div class="pricing-grid">
+
+        <!-- PAQUETE 1: Prueba -->
+        <div class="price-card">
+          <h3 class="price-name">Prueba</h3>
+          <p class="price-desc">Conoce el método sin compromiso</p>
+
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-number">150</span>
+            <span class="price-period">MXN</span>
+          </div>
+          <p class="price-per-class">1 clase · $150 por clase</p>
+
+          <ul class="price-features">
+            <li>1 clase de 60 minutos</li>
+            <li>Diagnóstico de nivel incluido</li>
+            <li>Online o presencial en Puebla</li>
+          </ul>
+
+          <a href="#booking" class="btn btn-ghost price-cta">Empezar aquí</a>
+        </div>
+
+        <!-- PAQUETE 2: Starter -->
+        <div class="price-card">
+          <h3 class="price-name">Starter</h3>
+          <p class="price-desc">Para resolver un tema específico</p>
+
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-number">500</span>
+            <span class="price-period">MXN</span>
+          </div>
+          <p class="price-per-class">4 clases · $125 por clase</p>
+
+          <ul class="price-features">
+            <li>4 clases de 60 minutos</li>
+            <li>Material de apoyo incluido</li>
+            <li>Online o presencial en Puebla</li>
+          </ul>
+
+          <a href="#booking" class="btn btn-ghost price-cta">Elegir Starter</a>
+        </div>
+
+        <!-- PAQUETE 3: Comprometido — EL DESTACADO
+             La clase "price-card--featured" activa todo el estilo especial.
+             El <span class="price-badge"> es la etiqueta "Más popular" flotante. -->
+        <div class="price-card price-card--featured">
+          <span class="price-badge">Más elegido</span>
+
+          <h3 class="price-name">Comprometido</h3>
+          <p class="price-desc">El balance perfecto entre avance y precio</p>
+
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-number">880</span>
+            <span class="price-period">MXN</span>
+          </div>
+          <p class="price-per-class">8 clases · $110 por clase</p>
+
+          <ul class="price-features">
+            <li>8 clases de 60 minutos</li>
+            <li>Material de apoyo incluido</li>
+            <li>Seguimiento de avance personalizado</li>
+            <li>Online o presencial en Puebla</li>
+          </ul>
+
+          <a href="#booking" class="btn btn-primary price-cta">Elegir este paquete</a>
+        </div>
+
+        <!-- PAQUETE 4: Intensivo -->
+        <div class="price-card">
+          <h3 class="price-name">Intensivo</h3>
+          <p class="price-desc">Para examen cercano o materia completa</p>
+
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-number">1,200</span>
+            <span class="price-period">MXN</span>
+          </div>
+          <p class="price-per-class">12 clases · $100 por clase</p>
+
+          <ul class="price-features">
+            <li>12 clases de 60 minutos</li>
+            <li>Material de apoyo incluido</li>
+            <li>Seguimiento de avance personalizado</li>
+            <li>Online o presencial en Puebla</li>
+          </ul>
+
+          <a href="#booking" class="btn btn-ghost price-cta">Elegir Intensivo</a>
+        </div>
+
+      </div><!-- /pricing-grid -->
+
+      <!-- NOTA DE CONFIANZA: Reduce la fricción final antes de pagar -->
+      <p class="pricing-note">
+        💳 Pago seguro vía Stripe · Las clases no usadas se pueden reprogramar
+      </p>
+
+    </div><!-- /container -->
+  </section><!-- /#packages -->
+
+    <!-- ============================================================
+    SECCIÓN #TOPICS — Temas que cubro
+    Patrón: Tabs (pestañas). 4 botones controlan 4 paneles de contenido.
+    El atributo data-level es el "puente" entre botón y panel —
+    JavaScript los compara para saber cuál mostrar.
+  ============================================================ -->
+  <section id="topics" class="topics">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-tag">Temas que cubro</p>
+        <h2 class="section-title">
+          Desde fracciones hasta <span class="text-accent">cálculo diferencial</span>
+        </h2>
+        <p class="section-subtitle">
+          Sin importar tu nivel, aquí hay un punto de partida claro.
+        </p>
+      </div>
+
+      <!-- BOTONES DE PESTAÑA
+           data-level: el identificador que conecta este botón con su panel.
+           class="tab-btn--active" SOLO en el primer botón: así, si el JS
+           fallara, al menos el primer panel ya está visible por defecto
+           (esto es "Progressive Enhancement" del que hablamos). -->
+      <div class="tabs-nav" role="tablist">
+        <button class="tab-btn tab-btn--active" data-level="primaria">
+          Primaria
+        </button>
+        <button class="tab-btn" data-level="secundaria">
+          Secundaria
+        </button>
+        <button class="tab-btn" data-level="prepa">
+          Preparatoria
+        </button>
+        <button class="tab-btn" data-level="universidad">
+          Universidad
+        </button>
+      </div>
+
+      <!-- PANELES DE CONTENIDO
+           Cada panel tiene su propio data-level que debe coincidir
+           EXACTAMENTE con el texto del botón correspondiente (sensible a mayúsculas).
+           class="tab-panel--active" SOLO en el primero, por la misma razón de arriba. -->
+      <div class="tabs-content">
+
+        <!-- PANEL: Primaria -->
+        <div class="tab-panel tab-panel--active" data-level="primaria">
+          <div class="topics-grid">
+            <div class="topic-item">
+              <span class="topic-icon">🔢</span>
+              <span class="topic-name">Suma y resta</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">✖️</span>
+              <span class="topic-name">Multiplicación y división</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">🍕</span>
+              <span class="topic-name">Fracciones básicas</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📐</span>
+              <span class="topic-name">Geometría básica</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">⏰</span>
+              <span class="topic-name">Problemas razonados</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📊</span>
+              <span class="topic-name">Tablas y gráficas simples</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: Secundaria -->
+        <div class="tab-panel" data-level="secundaria">
+          <div class="topics-grid">
+            <div class="topic-item">
+              <span class="topic-icon">🔤</span>
+              <span class="topic-name">Álgebra básica</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📈</span>
+              <span class="topic-name">Ecuaciones lineales</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📐</span>
+              <span class="topic-name">Geometría y perímetros</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">🎲</span>
+              <span class="topic-name">Probabilidad básica</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📏</span>
+              <span class="topic-name">Razones y proporciones</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">➗</span>
+              <span class="topic-name">Fracciones y decimales</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: Preparatoria -->
+        <div class="tab-panel" data-level="prepa">
+          <div class="topics-grid">
+            <div class="topic-item">
+              <span class="topic-icon">📊</span>
+              <span class="topic-name">Álgebra avanzada</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">🔺</span>
+              <span class="topic-name">Trigonometría</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📉</span>
+              <span class="topic-name">Geometría analítica</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">∫</span>
+              <span class="topic-name">Cálculo diferencial</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">🔢</span>
+              <span class="topic-name">Funciones y gráficas</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📋</span>
+              <span class="topic-name">Estadística y probabilidad</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: Universidad -->
+        <div class="tab-panel" data-level="universidad">
+          <div class="topics-grid">
+            <div class="topic-item">
+              <span class="topic-icon">∫</span>
+              <span class="topic-name">Cálculo I y II</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">🧮</span>
+              <span class="topic-name">Álgebra lineal</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">📐</span>
+              <span class="topic-name">Ecuaciones diferenciales</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">🎯</span>
+              <span class="topic-name">Probabilidad y estadística</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">🔷</span>
+              <span class="topic-name">Cálculo vectorial</span>
+            </div>
+            <div class="topic-item">
+              <span class="topic-icon">💡</span>
+              <span class="topic-name">Métodos numéricos</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /tabs-content -->
+
+    </div><!-- /container -->
+  </section><!-- /#topics -->
+
+    <!-- ============================================================
+    SECCIÓN #BOOKING — Calendario de Cal.com
+    Objetivo: que el alumno agende SIN salir de tu página.
+    Técnica: <iframe> que carga el calendario de Cal.com dentro
+    de un contenedor con tamaño y bordes que combinan con tu diseño.
+  ============================================================ -->
+  <section id="booking" class="booking">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-tag">Agenda tu clase</p>
+        <h2 class="section-title">
+          Elige el día y la hora <span class="text-accent">que te acomode</span>
+        </h2>
+        <p class="section-subtitle">
+          Selecciona tu horario disponible. Recibirás la confirmación
+          y el link de la clase directo a tu correo.
+        </p>
+      </div>
+
+      <!-- CONTENEDOR DEL IFRAME
+           Le damos un "marco" con el estilo de tu marca (borde, radius)
+           para que el calendario de Cal.com no se vea como un elemento
+           ajeno pegado a tu página, sino integrado visualmente. -->
+      <div class="booking-frame">
+
+        <!--
+          EL IFRAME:
+          - src: el link de tu evento + ?embed=true (modo embebido de Cal.com)
+          - width="100%": ocupa todo el ancho de su contenedor padre
+          - height: alto fijo en píxeles — Cal.com necesita un alto definido
+            para mostrar el calendario completo sin cortarlo
+          - frameborder="0": quita el borde feo que los navegadores
+            ponen por defecto a los iframes (nosotros ya pusimos
+            nuestro propio borde en el CSS del contenedor)
+          - loading="lazy": el navegador NO carga el iframe hasta que
+            el usuario esté cerca de hacer scroll hasta aquí —
+            mejora la velocidad de carga inicial de tu página
+        -->
+        <iframe
+          src="https://cal.com/marco-antonio-w9gqsi/clase-de-matematicas-90-min?embed=true"
+          width="100%"
+          height="700"
+          frameborder="0"
+          loading="lazy"
+          title="Agenda tu clase de matemáticas con Kore"
+        ></iframe>
+
+      </div><!-- /booking-frame -->
+
+      <!-- NOTA DE RESPALDO: Si el iframe tarda en cargar o el alumno
+           prefiere WhatsApp, siempre dale una alternativa de contacto. -->
+      <p class="booking-note">
+        ¿Prefieres agendar por WhatsApp?
+        <a href="https://wa.me/522225517966" class="booking-note-link" target="_blank" rel="noopener">
+          Escríbeme directo →
+        </a>
+      </p>
+
+    </div><!-- /container -->
+  </section><!-- /#booking -->
+
+  <!-- ============================================================
+    SECCIÓN #TESTIMONIALS — Prueba social
+    ⚠️ IMPORTANTE: Estos son testimonios DE EJEMPLO (placeholder).
+    Reemplázalos por testimonios reales en cuanto tengas tus
+    primeros alumnos. Nunca dejes contenido inventado publicado
+    como si fuera real — es importante tanto ética como legalmente.
+  ============================================================ -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-tag">Lo que dicen mis alumnos</p>
+        <h2 class="section-title">
+          Resultados reales, <span class="text-accent">confianza real</span>
+        </h2>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <!-- TESTIMONIO 1 (EJEMPLO — reemplazar con uno real) -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Espacio de ejemplo: aquí va la cita corta de un alumno
+            contando cómo le ayudaron las clases a entender un tema
+            que antes le costaba mucho."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div>
+              <p class="author-name">Alumno de Preparatoria</p>
+              <p class="author-detail">Ejemplo — reemplazar</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TESTIMONIO 2 (EJEMPLO — reemplazar con uno real) -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Espacio de ejemplo: aquí va la cita corta de otro alumno,
+            idealmente mencionando algo concreto como una calificación
+            que mejoró o un examen que pasó."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div>
+              <p class="author-name">Alumno de Secundaria</p>
+              <p class="author-detail">Ejemplo — reemplazar</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TESTIMONIO 3 (EJEMPLO — reemplazar con uno real) -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Espacio de ejemplo: aquí puede ir el testimonio de un papá
+            o mamá, hablando de la confianza y el cambio de actitud
+            de su hijo hacia las matemáticas."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div>
+              <p class="author-name">Padre de familia</p>
+              <p class="author-detail">Ejemplo — reemplazar</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /testimonials-grid -->
+
+    </div><!-- /container -->
+  </section><!-- /#testimonials -->
+
+    <!-- ============================================================
+    SECCIÓN #FAQ — Preguntas frecuentes (acordeón)
+    Cada "item" es independiente: abrir uno NO cierra los demás.
+    Estructura: pregunta (botón clickeable) + respuesta (oculta por defecto).
+  ============================================================ -->
+  <section id="faq" class="faq">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-tag">Preguntas frecuentes</p>
+        <h2 class="section-title">
+          Todo lo que necesitas <span class="text-accent">saber antes de empezar</span>
+        </h2>
+      </div>
+
+      <!-- LISTA DE PREGUNTAS
+        Cada .faq-item contiene 2 piezas:
+        1. .faq-question  → el botón que el usuario clickea (siempre visible)
+        2. .faq-answer    → la respuesta (oculta hasta que se haga clic)
+      -->
+      <div class="faq-list">
+
+        <!-- PREGUNTA 1 -->
+        <div class="faq-item">
+          <!-- button, no <div>: usamos <button> porque es semánticamente
+            correcto para algo clickeable, y funciona con teclado
+            (Tab + Enter) sin que tengamos que programarlo nosotros. -->
+          <button class="faq-question">
+            <span>¿Las clases son online, presenciales o ambas?</span>
+            <!-- El "+" es el ícono que rotaremos con CSS al abrir -->
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Ambas modalidades están disponibles. La mayoría de mis
+              clases son online (para alumnos en cualquier parte de México),
+              pero también ofrezco clases presenciales a domicilio
+              si te encuentras en Puebla.
+            </p>
+          </div>
+        </div>
+
+        <!-- PREGUNTA 2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Para qué niveles educativos das clases?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Doy clases desde nivel Primaria hasta primeros semestres
+              de Universidad. Sin importar tu nivel, el método se adapta
+              a cómo aprendes tú.
+            </p>
+          </div>
+        </div>
+
+        <!-- PREGUNTA 3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Qué pasa si no uso todas las clases de mi paquete?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sin problema. Las clases no usadas se pueden reprogramar
+              dentro de un periodo razonable — solo avísame con
+              anticipación para reorganizar el calendario.
+            </p>
+          </div>
+        </div>
+
+        <!-- PREGUNTA 4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Cómo se realiza el pago?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              El pago se hace de forma segura a través de la plataforma
+              al momento de agendar tu paquete. Aceptamos tarjeta de
+              débito y crédito.
+            </p>
+          </div>
+        </div>
+
+        <!-- PREGUNTA 5 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Necesito saber usar alguna plataforma especial?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              No. Para las clases online solo necesitas una conexión
+              a internet estable — yo te envío el link de la
+              videollamada antes de cada sesión.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /faq-list -->
+
+    </div><!-- /container -->
+  </section><!-- /#faq -->
+
+
+<!--Footer cierre de la pagina 
+  Estructura:Logo+tagline | links rapidos | redes y contactos -->
+
+  
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <!-- COLUMNA 1: Identidad de marca -->
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <span class="logo-symbol">∅</span>
+          <span class="logo-text">Kore</span>
+        </a>
+        <p class="footer-tagline">
+          Matemáticas claras, sin rodeos.<br />
+          Online en todo México · Presencial en Puebla.
+        </p>
+      </div>
+
+      <!-- COLUMNA 2: Navegación rápida -->
+      <div class="footer-links">
+        <p class="footer-col-title">Navegación</p>
+        <a href="#why">¿Por qué Kore?</a>
+        <a href="#packages">Paquetes</a>
+        <a href="#topics">Temas</a>
+        <a href="#faq">Preguntas frecuentes</a>
+      </div>
+
+      <!-- COLUMNA 3: Contacto y redes -->
+      <div class="footer-contact">
+        <p class="footer-col-title">Contacto</p>
+        <a href="https://wa.me/522225517966" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+        <a href="mailto:hola@koreclases.com">
+          hola@koreclases.com
+        </a>
+        <!-- Espacio reservado para cuando tengas tus redes activas -->
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">YouTube (EMPTY)</a>
+      </div>
+
+    </div><!-- /footer-inner -->
+
+    <!-- BARRA INFERIOR: copyright + año dinámico -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <!-- El id="year" lo va a llenar JavaScript automáticamente,
+          así nunca tienes que actualizar el año a mano cada enero -->
+        <p>© <span id="year"></span> Kore Clases. Todos los derechos reservados.</p>
+      </div>
+    </div>
+
+  </footer>
+
+
+
+
+  <!--
+    JAVASCRIPT: Siempre al final del body, NUNCA en el head.
+    ¿Por qué? Porque el navegador lee el HTML de arriba hacia abajo.
+    Si el JS va en el head, intenta manipular elementos que aún no existen.
+    Al ponerlo aquí, todo el HTML ya cargó y el JS puede trabajar con él.
+  -->
+  <script src="script.js"></script>
+
+</body>
+</html>
